@@ -237,9 +237,12 @@ robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /NFL /NDL /NJH /N
 | `.editorconfig` | UTF-8、LF、行尾空格清理、文件末尾换行；Markdown 关闭行尾空格清理（两个空格是硬换行）；Python 4 空格缩进 |
 | `.gitignore` | 忽略操作系统与编辑器产物、Python/Node 缓存、日志、`.env` 与密钥证书、`.hprof` 等大文件 |
 
-### 提交前的换行符检查
+### 换行符现状
 
-仓库内现有文本文件是混合换行（CRLF 与 LF 并存），`.gitattributes` 会在 `git add` 时统一把文本规范化为 LF 存储，因此**不需要手动改写历史文件**。但工作区里若存在 CRLF 的 `.sh`，在本机 WSL / Linux 下执行仍会报错，可用以下命令一次性规整：
+- **已入库内容**：`git ls-files --eol` 中 `i/crlf` 为 0，1242 个文件全部以 LF 存储。
+- **工作区**：仍有 496 个文件是 CRLF（含 `alibabacloud-sls/scripts/loongcollector/*.sh`）。`.gitattributes` 只决定入库与检出时的转换，不会回头改写入库前就已存在的工作区文件；重新检出（`git checkout .`）后才会变为 LF。
+
+因此**不需要手动改写历史文件**，但工作区里的 CRLF `.sh` 在本机 WSL / Linux 下执行仍会报错，可用以下命令一次性规整：
 
 ```powershell
 # 将 skills 下所有 .sh 转为 LF（PowerShell，注意会改写文件内容）
