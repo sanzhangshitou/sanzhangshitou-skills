@@ -30,10 +30,12 @@ cp -R ./skills/. ~/.claude/skills/
 ### 校验技能
 
 ```powershell
-python skills\skill-creator__skillhub\scripts\quick_validate.py skills\<name>
+python -X utf8 skills\skill-creator__skillhub\scripts\quick_validate.py skills\<name>
 ```
 
-需要 `pyyaml`。**该脚本的 frontmatter 正则是 `^---\n(.*?)\n---`，只认 LF**：CRLF 的 `SKILL.md` 会报 `Invalid frontmatter format`。报错时先确认换行符，不要直接改内容。
+需要 `pyyaml`。`-X utf8` 不能省：脚本用 `read_text()` 且未指定编码，Windows 下默认 GBK，遇到中文会直接 `UnicodeDecodeError`，根本到不了校验逻辑。
+
+脚本的 frontmatter 正则是 `^---\n(.*?)\n---`，**只认 LF**：CRLF 的 `SKILL.md` 会报 `Invalid frontmatter format`。报错时先确认换行符，不要直接改内容。它也不校验目录名与 `name` 是否一致。
 
 ### 测试
 
@@ -74,6 +76,7 @@ git ls-files --eol
 - 目录名 `__skillhub` 后缀 = 来自 SkillHub 市场；`__zcwl__skillhub` = 同技能的中文精简变体。
 - **目录名与 frontmatter `name` 经常不一致**（如 `cnfinancialscraper__skillhub` 的 name 是 `cn-financial-scraper`），这是下载时的原始命名，`quick_validate.py` 也不校验两者相等。改动前先看 `SKILL.md`，不要凭目录名推断触发名。
 - 同名多版本是**故意保留**的（`agent-browser` / `agent-browser__skillhub` / `agent-browser__zcwl__skillhub`、`find-skills` ×2、`skill-creator` ×2、`self-improving__skillhub` / `self-improving-agent__skillhub`），内容与文件结构均不同，不要当重复删掉。
+- 唯一的真重复是 `self-improving-100__skillhub`，它与 `self-improving__skillhub` 逐字节相同，本机源目录里仍有，同步时需用 `/XD` 排除，不要提交。
 
 ### frontmatter 并非统一格式
 

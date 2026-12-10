@@ -3,7 +3,7 @@
 个人 Claude Code 技能（Skill）集合仓库，用于**备份**与**跨机器同步** `~/.claude/skills` 下的全部技能。
 
 - 远程仓库：<https://github.com/sanzhangshitou/sanzhangshitou-skills>
-- 共 **56** 个技能，1237 个文件 / 13.7 MB
+- 共 **58** 个技能，1250 个文件 / 13.8 MB
 - 技能统一放在 `skills/<技能名>/` 下
 - 原目录中的 **junction（软链接）已展开为实体文件**，仓库内不保留任何链接，可跨平台、跨机器直接使用
 
@@ -112,10 +112,12 @@ sanzhangshitou-skills/
 | `tapd-cli` | 用 tapd-cli 查询/更新需求、缺陷、任务、评论、迭代、Wiki、工时、附件 | 3 |
 | `tapd-openapi` | TAPD OpenAPI 版：额外区分项目文档库与 Wiki，支持附件转文档库 | 13 |
 
-### 5. 云服务与行业数据
+### 5. 云服务与数据服务
 
 | 技能 | 说明 | 文件数 |
 | --- | --- | --- |
+| `dbcli` | 数据库查询 CLI：一套参数访问 MySQL / PostgreSQL / Redis / SQLite，SQL 默认只读、JSON 输出，含只读查询配方与排障 | 4 |
+| `alibabacloud-find-skills` | 阿里云 Agent Skills 检索：按意图、关键词或类目搜索官方技能市场，查看详情并引导安装 | 9 |
 | `alibabacloud-sls` | 阿里云日志服务 SLS：采集、检索分析、索引、告警、可视化、SDK 集成 | 397 |
 | `cnfinancialscraper__skillhub` | 中国金融机构数据爬取与分析：2334 家机构名单、舆情、A 股公告研报、实时行情、115 个 MCP 工具 | 190 |
 | `tianji-business-search__skillhub` | 天机商查：企业工商、股东、司法风险、融资上市等免费商查 | 6 |
@@ -138,7 +140,7 @@ sanzhangshitou-skills/
 | `self-improving__skillhub` | 自我反思 + 自我批评 + 自学习 + 自组织记忆 | 17 |
 | `self-improving-agent__skillhub` | 捕获错误与用户纠正，持续改进 | 19 |
 
-> 原 `self-improving-100__skillhub` 与 `self-improving__skillhub` 的核心文件逐字节相同（仅图标与发布元数据不同），属于重复发布，已删除，保留版本更高的后者。
+> `self-improving-100__skillhub` 与 `self-improving__skillhub` 的核心文件逐字节相同（仅图标与发布元数据不同），属于同一技能的重复发布。仓库保留版本更高的 `self-improving__skillhub`，`self-improving-100__skillhub` 在每次同步时都会被排除。
 
 ---
 
@@ -188,6 +190,9 @@ done
 
 ```powershell
 robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /NFL /NDL /NJH /NJN
+
+# 已知存在重复技能时，用 /XD 排除（例如 self-improving-100__skillhub）
+robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /XD "self-improving-100__skillhub" /NFL /NDL /NJH /NJN
 ```
 
 > `robocopy /XJ` 会跳过源目录中的 junction。若某些技能在 `~/.claude/skills` 下是软链接，需要先展开为实体文件，再提交到仓库，否则仓库里只会得到一个失效链接。
