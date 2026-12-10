@@ -1,0 +1,52 @@
+# ============================================================
+# EditorConfig：统一不同编辑器 / IDE 的基础格式
+# 与 .gitattributes 的约定保持一致（文本 UTF-8、LF）
+# ============================================================
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+
+# ---------- Markdown ----------
+# 行尾两个空格表示硬换行，不能自动删除
+[*.md]
+trim_trailing_whitespace = false
+indent_size = 2
+max_line_length = off
+
+[*.{mdx,markdown}]
+trim_trailing_whitespace = false
+
+# ---------- 数据与前端 ----------
+[*.{json,jsonc,yaml,yml,xml,xsd,svg,html,css,scss,js,mjs,cjs,ts,tsx,jsx}]
+indent_size = 2
+
+# ---------- Python ----------
+[*.{py,pyi}]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+# ---------- Shell ----------
+[*.{sh,bash,zsh,fish}]
+indent_size = 2
+
+# ---------- Windows 脚本 ----------
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
+
+# ---------- 特殊文件 ----------
+[Makefile]
+indent_style = tab
+
+[*.{csv,tsv}]
+insert_final_newline = false
+
+[LICENSE*]
+insert_final_newline = true

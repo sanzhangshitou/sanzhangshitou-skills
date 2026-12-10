@@ -1,0 +1,23 @@
+{
+  "requiredDirs": [
+    "scenes",
+    "scripts",
+    "assets"
+  ],
+  "recommendedDirs": [
+    "resources",
+    "addons",
+    "docs"
+  ],
+  "requiredFiles": [
+    "project.godot"
+  ],
+  "requireImportMeta": true,
+  "scanAbsolutePaths": true,
+  "scanDanglingRefs": true,
+  "refAllowlist": [],
+  "requireFrozenDesign": false,
+  "traceMarker": "@trace",
+  "checkLogPath": "",
+  "ignore": []
+}

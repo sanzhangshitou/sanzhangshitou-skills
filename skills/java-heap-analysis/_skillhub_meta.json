@@ -1,0 +1,13 @@
+{
+  "name": "Java内存分析",
+  "installedAt": 1796131996920,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2118577563429060608",
+  "pay_mode": 0,
+  "description_zh": "Java内存分析：离线解析 JVM 堆转储（.hprof），定位内存增长点与泄漏根因。提供 .hprof 文件、排查 Java 内存上升 / 内存泄漏 / OOM、对比两份 dump 找增长点、或提到 hprof、heap dump、jmap、支配树、保留大小、直方图差分时使用。内置自研纯标准库 HPROF 解析器，无需 Eclipse MAT、JProfiler 或 jhat，支持支配树保留大小、类直方图差分、静态字段溯源、大数组持有者聚合、GC Roots 统计、字符串键空间分析，以及 ThreadLocal、Session、线程缓冲的字段级归因，并产出可视化 HTML 报告。",
+  "description_en": "Java Heap Analysis - offline parsing of JVM heap dumps (.hprof) to locate memory growth points and leak root causes. Use when the user provides an .hprof file, investigates Java/JVM memory growth, memory leaks or OOM, compares two dumps to find growth, or mentions hprof, heap dump, jmap, dominator tree, retained size or histogram diff. Ships a self-built pure-standard-library HPROF parser requiring no Eclipse MAT, JProfiler or jhat, supporting dominator-tree retained size, class histogram diffing, static field tracing, large-array owner aggregation, GC Roots statistics, string key-space analysis, and field-level attribution for ThreadLocal, HTTP sessions and thread buffers, with a visual HTML report as output.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/b549243a-5451-4a3d-9027-36fa9a627214/db7290bf-8b12-458d-86d2-45f4ea55eb92.jpg",
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\java-heap-analysis\\_icon.jpg",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/b549243a-5451-4a3d-9027-36fa9a627214/db7290bf-8b12-458d-86d2-45f4ea55eb92.jpg"
+}

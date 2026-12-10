@@ -1,0 +1,48 @@
+{
+  "_comment": "TAPD <-> 企微智能表格同步配置。复制为 sync-config.json 并按项目修改。",
+
+  "tapd_id_column": "TAPD_ID",
+  "entity_type": "stories",
+
+  "field_mapping": {
+    "TAPD_ID": "id",
+    "标题": "name",
+    "状态": "status",
+    "优先级": "priority_label",
+    "处理人": "owner",
+    "预估工时": "effort",
+    "预计开始": "begin",
+    "预计结束": "due"
+  },
+
+  "diff_fields": [
+    "name", "status", "priority_label", "owner", "effort", "begin", "due"
+  ],
+
+  "field_types": {
+    "_doc": "指定智能表格列的类型，用于值格式转换和日期归一化。text/single_select/number/date/url",
+    "TAPD_ID": "url",
+    "标题": "url",
+    "状态": "single_select",
+    "优先级": "single_select",
+    "处理人": "text",
+    "预估工时": "number",
+    "预计开始": "date",
+    "预计结束": "date"
+  },
+
+  "status_map": {
+    "_doc": "智能表格中文 -> TAPD status 值。每个项目都不同，必须按目标项目实际配置。同步前调用 workflows_get 获取。",
+    "规划中": "planning",
+    "评审中": "status_3",
+    "实现中": "developing",
+    "测试中": "status_4",
+    "产品体验": "status_5",
+    "已实现": "resolved",
+    "已拒绝": "rejected"
+  },
+
+  "tapd_detail_url_pattern": "https://tapd.woa.com/tapd_fe/{workspace_id}/story/detail/{tapd_id}",
+
+  "conflict_strategy_default": "tapd_wins"
+}

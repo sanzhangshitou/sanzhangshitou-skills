@@ -1,0 +1,15 @@
+{
+  "slug": "cnfinancialscraper",
+  "name": "全能金融爬虫",
+  "version": "1.0.53",
+  "installedAt": 1796208124553,
+  "source": "skillhub",
+  "namespace": "user_9d5a2a39",
+  "canonicalName": "@user_9d5a2a39/cnfinancialscraper",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\cnfinancialscraper__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png"
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "status": "draft",
+  "frozenAt": "",
+  "project": "示例项目",
+  "items": [
+    { "id": "PLAT-001", "type": "platform", "name": "主平台与分辨率规格", "confirmed": true },
+    { "id": "MECH-001", "type": "mechanic", "name": "核心循环", "confirmed": true },
+    { "id": "MECH-002", "type": "mechanic", "name": "战斗状态机", "confirmed": true },
+    { "id": "NUM-001", "type": "numeric", "name": "伤害公式与极值", "confirmed": true },
+    { "id": "SCENE-001", "type": "scene", "name": "战斗场景节点树", "confirmed": true },
+    { "id": "SIG-001", "type": "signal", "name": "血条刷新信号", "confirmed": true },
+    { "id": "FLOW-001", "type": "flow", "name": "关卡加载与存档流程", "confirmed": false },
+    { "id": "UI-001", "type": "ui", "name": "主界面信息架构", "confirmed": false }
+  ]
+}

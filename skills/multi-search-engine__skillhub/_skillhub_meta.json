@@ -1,0 +1,15 @@
+{
+  "slug": "multi-search-engine",
+  "name": "多引擎搜索",
+  "version": "3.0.4",
+  "installedAt": 1796208001194,
+  "source": "skillhub",
+  "namespace": "zcwl",
+  "canonicalName": "@zcwl/multi-search-engine",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0860fda4-ff95-4bbc-b3ad-f6b7ad8e0774.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\multi-search-engine__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0860fda4-ff95-4bbc-b3ad-f6b7ad8e0774.png"
+}

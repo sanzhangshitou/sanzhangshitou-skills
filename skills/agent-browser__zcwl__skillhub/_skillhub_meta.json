@@ -1,0 +1,15 @@
+{
+  "slug": "agent-browser",
+  "name": "Agent Browser",
+  "version": "0.1.0",
+  "installedAt": 1796208193716,
+  "source": "skillhub",
+  "namespace": "zcwl",
+  "canonicalName": "@zcwl/agent-browser",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0860fda4-ff95-4bbc-b3ad-f6b7ad8e0774.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\agent-browser__zcwl__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/0860fda4-ff95-4bbc-b3ad-f6b7ad8e0774.png"
+}

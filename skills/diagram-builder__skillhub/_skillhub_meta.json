@@ -1,0 +1,15 @@
+{
+  "slug": "diagram-builder",
+  "name": "架构图与流程图绘制专家",
+  "version": "1.0.4",
+  "installedAt": 1794905107233,
+  "source": "skillhub",
+  "namespace": "user_04c33885",
+  "canonicalName": "@user_04c33885/diagram-builder",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\diagram-builder__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/62f73a9b-1aca-4f8e-921d-6102e258c768.png"
+}

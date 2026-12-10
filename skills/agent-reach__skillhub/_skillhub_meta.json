@@ -1,0 +1,15 @@
+{
+  "slug": "agent-reach",
+  "name": "Agent Reach",
+  "version": "1.1.0",
+  "installedAt": 1796086976297,
+  "source": "skillhub",
+  "namespace": "clawhub_panniantong",
+  "canonicalName": "@clawhub_panniantong/agent-reach",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\agent-reach__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/e9a58ede-ead5-43fd-9523-d1ba7f1b78cd.png"
+}

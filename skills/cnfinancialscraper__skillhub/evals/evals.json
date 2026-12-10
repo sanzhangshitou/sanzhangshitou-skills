@@ -1,0 +1,106 @@
+{
+  "skill_name": "cn-financial-scraper",
+  "version": "12.2.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "爬取这个页面 https://fund.eastmoney.com/000001.html，提取基金信息",
+      "expected_output": "提取到基金代码、名称、净值、持仓等基本信息",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "解析这份研报文档：./data/sample_report.txt（文本样例；如需 PDF 用户可另行提供）",
+      "expected_output": "能够读取并解析文档，提取财务数据和关键指标",
+      "files": [
+        "./data/sample_report.txt"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "爬取网页后分析000001基金的投资风格和配置建议",
+      "expected_output": "输出投资风格分析（成长/价值/均衡）和配置建议",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "搜索基金000001的最新公告，下载年报PDF",
+      "expected_output": "搜索到公告列表并下载PDF文件",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "解析这个FOF产品，提取底层基金配置",
+      "expected_output": "返回资产配置比例和底层基金持仓明细",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "深度分析这份券商研报：./data/sample_report.txt，提取财务指标和章节结构",
+      "expected_output": "输出文档分类（券商研报）、元数据（标题/机构/日期）、章节列表、财务指标（如营收/净利润/EPS等）、风险因素",
+      "files": [
+        "./data/sample_report.txt"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "批量查询 600519、000001 的最新行情和基金净值，并说明每条数据来自哪个源、是不是缓存、数据时点是什么",
+      "expected_output": "query_many 逐条返回 source/as_of/fresh/stale/cache_hit/attempts/quality 与 summary；失败条不中断整批，deadline_ms 到点即停",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "分析这批舆情记录：能不能得出\"负面占多数\"的结论？趋势是否显著？",
+      "expected_output": "analyze_records 给出 Wilson 95% 区间、Mann-Kendall 检验与 Sen 斜率、结论 confidence/method/n；样本不足时 cannot_conclude 明确禁止比例/排名结论",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "把这批公告 PDF 打包成可校验的交付包；如果上次有几条没下成功，只重下那几条",
+      "expected_output": "build_delivery_package 生成含逐文件 sha256 的确定性 zip；verify_package 通过；retry_failed_downloads 只重下 manifest.failed 并保留旧成功文件",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "解压这个交付包到指定目录，并确认里面没有路径越界或被篡改的文件",
+      "expected_output": "extract_delivery_package 先验后解，拒绝 zip-slip/zip-bomb；校验不通过时报 E_VERIFY_FAILED 且不写盘",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "我已经登录了雪球，用我的会话抓一下这个页面；Cookie 会不会被回显出来？",
+      "expected_output": "add_login_profile 建档（四种 Cookie 格式自动识别）→ check_login_status 给 fresh/expiring/expired/session_only 或 unknown + HTTP 诊断 → gather_info(intent=\"login_page\")；所有对外输出只含 Cookie 条数与名称，值永不回显",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "先别真跑，把 gather_info 的计划和数据源给我看一下，再告诉我这批结果的 quality 和 answer_ability 会怎么判",
+      "expected_output": "list_info_intents 给路由结论与备选；gather_info(dry_run=True) 只出计划不发请求；回执含质量分档、能答/不能答、缺口与下一步，反爬占位条目剔除后全空报 E_SOURCE_EMPTY",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "帮我看看这个技能的版本、文档数字和依赖有没有漂移，现在能不能发布",
+      "expected_output": "capability_self_check 返回 runtime_audit 快检；python scripts/runtime_audit.py 反查 version_chain/doc_counts/dependency_manifest/delivery_quota/stdio_purity/no_residue/python_runtime/evals_coverage；clean.py --check 判定交付配额；不合规 exit 1 并给 hint",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "MCP 里同时有几个工具在打包和下载，stdout 会不会被打脏、协议帧会不会丢？",
+      "expected_output": "v12.2 的 stdio_guard.quiet_call 按模块注入局部 print + RLock，sys.stdout 对象全程不动，捕获内容转发 stderr；capability_self_check.runtime_audit 的 stdio_purity 项可证已接线且无全局替换残留",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "实时源全挂了，这批行情还能用吗？怎么区分新数据和旧缓存？",
+      "expected_output": "query 返回旧缓存但标 stale=True/fresh=False 与 E_STALE_FALLBACK，attempts 逐源记录、连续失败指数退避、cache_hit 与 quality 明确；不把旧价冒充新价",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "把技能说明文档生成到指定目录，并确认里面的工具数、模块数、机构数都是真的",
+      "expected_output": "generate_skill_doc.py --print-stats 现场反查不落盘；--out 指定路径并自动建父目录；文档里的 MCP 工具清单、模块清单与机构统计全部由代码与 data/*_list.json 生成，不再写死旧数字",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "browserskill",
+  "name": "BrowserSkill",
+  "version": "1.0.14",
+  "installedAt": 1796208188595,
+  "source": "skillhub",
+  "namespace": "tencent-adm",
+  "canonicalName": "@tencent-adm/browserskill",
+  "iconSource": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632673/77562f119dd74a11b5a5860d8f4fdc4c.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\browserskill__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/632673/77562f119dd74a11b5a5860d8f4fdc4c.png"
+}

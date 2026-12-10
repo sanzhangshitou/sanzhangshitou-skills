@@ -1,0 +1,64 @@
+# cn-financial-scraper v12.2.0 依赖
+# ================================
+# 三层依赖体系：核心零依赖 / 推荐安装 / 全功能。
+# 版本真值在 tests/_version.py；本文件首行版本号由 scripts/runtime_audit.py 反查。
+# v12.2.0 变更：补齐源码里真实 import 但旧清单漏列的 6 个包；平台相关重依赖
+#   改为注释形式"已登记但不强装"，避免 --full 在 Windows 上被 pyaudio/ddddocr 卡死；
+#   去掉 setup_env.py 的 --trusted-host，镜像安装恢复完整 TLS 校验。
+#
+# 安装方式:
+#   python setup_env.py --check        # 只自检，不安装
+#   python setup_env.py                # 仅核心（零 pip 依赖）
+#   python setup_env.py --recommended  # 核心 + 推荐（HTML解析 + 导出）
+#   python setup_env.py --full         # 下面全部有效行
+#   python scripts/runtime_audit.py    # 反查"源码 import 是否都在本清单里"
+
+# ============================================================
+# 第1层：核心 — 零外部依赖（Python 3.9+ 标准库即可运行）
+# ============================================================
+# sentiment_crawler / sentiment_chat / http_utils / pipeline_runner /
+# analysis_engine / crawl_packager / login_session / stdio_guard / runtime_audit
+# 全部纯 stdlib；无需安装任何 pip 包即可：
+#   python run_sentiment.py
+#   python scripts/pipeline_runner.py "你的原话" --dry-run
+
+# ============================================================
+# 第2层：推荐安装（解析能力与导出功能）
+# ============================================================
+beautifulsoup4>=4.12.0    # HTML 解析（搜索页面提取标题/链接）
+lxml>=4.9.0               # 高性能 HTML 解析器后端
+python-docx>=0.8.11       # Word 导出
+openpyxl>=3.1.0           # Excel 导出
+
+# ============================================================
+# 第3层：全功能（文档 / 浏览器 / 数据源 / 图表 / MCP）
+# ============================================================
+scrapling>=0.4.0          # 动态 JS 渲染（反爬降级）
+requests>=2.28.0          # HTTP 请求（部分 scraper 使用）
+playwright>=1.40.0        # 浏览器自动化兜底
+akshare>=1.12.0           # 结构化数据源 + 接口被封兜底（可选降级，未装不影响核心）
+yfinance>=0.2.31          # Yahoo Finance 全球市场数据
+curl-cffi>=0.7.0          # TLS 指纹模拟（JA3）
+mcp>=1.0.0                # MCP 协议服务端
+pypdf>=3.0.0              # PDF 解析
+python-pptx>=0.6.21       # PPT 解析
+schedule>=1.2.0           # 定时任务调度
+croniter>=2.0.0           # Cron 表达式解析
+matplotlib>=3.7.0         # 图表生成
+
+# --- v12.2.0 补齐：源码确有 import、旧清单却完全没列 -----------------
+chardet>=5.0.0            # http_utils 编码嗅探
+PyPDF2>=3.0.0             # document_parser PDF 解析兼容分支
+PyYAML>=6.0               # enhanced_parser / 发布闸读 frontmatter
+Pillow>=9.0.0             # web_operations_enhanced 图片处理
+brotli>=1.0.9             # http_utils 的 br 压缩流解码
+pytest>=7.0.0             # python runtests.py
+
+# --- 可选 / 平台相关：登记但默认不装（需要时自行 pip install） --------
+# tushare>=1.4.0          # Tushare Pro（需 TUSHARE_TOKEN）
+# alpha-vantage>=2.3.1    # 代码用 urllib 直连，无需安装包
+# ddddocr>=1.4.0          # 离线验证码 OCR（约 30MB）
+# pytesseract>=0.3.10     # 需系统安装 tesseract 二进制
+# vosk>=0.3.45            # 离线语音识别（需模型）
+# pyaudio>=0.2.13         # 麦克风采集（Windows 常需预编译 wheel）
+# pyttsx3>=2.90           # 可选 TTS 引擎（默认走系统 SAPI）

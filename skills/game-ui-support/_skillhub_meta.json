@@ -1,0 +1,11 @@
+{
+  "name": "游戏 UI 设计支持",
+  "installedAt": 1796370774842,
+  "source": "marketplace",
+  "version": "1.1.4",
+  "skillId": "skill_2118680647368802304",
+  "pay_mode": 0,
+  "description_zh": "游戏 UI 设计参考包（Unity / Unreal / Godot / Cocos 通用）：界面版式规范、图标家族规则、特效贴图约定、九宫格切图与图集分组、命名与多分辨率适配、跨引擎落地映射、UI 提示词包、交付与导入前验收清单。",
+  "description_en": "Game UI design reference pack for Unity, Unreal, Godot and Cocos: layout specs, icon family rules, FX texture conventions, nine-slice and atlas, naming and adaptation, cross-engine mapping, prompt packs, and delivery/QA checklists.",
+  "iconSource": "letter:auto"
+}

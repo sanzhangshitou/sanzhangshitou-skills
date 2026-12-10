@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "budget": {
+    "textureMemoryMB": 64
+  },
+  "rules": [
+    {
+      "name": "角色贴图",
+      "glob": "assets/art/characters/**/*.png",
+      "naming": "^char_[a-z0-9_]+$",
+      "maxSize": [2048, 2048],
+      "bytesPerPixel": 4,
+      "required": true,
+      "minCount": 1,
+      "maxCount": 40
+    },
+    {
+      "name": "场景图块",
+      "glob": "assets/art/tiles/**/*.png",
+      "naming": "^tile_[a-z0-9_]+$",
+      "powerOfTwo": true,
+      "maxSize": [512, 512]
+    },
+    {
+      "name": "界面图标",
+      "glob": "assets/ui/icons/*.svg",
+      "naming": "^icon_[a-z0-9_]+$",
+      "maxSize": [128, 128]
+    },
+    {
+      "name": "音效",
+      "glob": "assets/audio/sfx/**/*.ogg",
+      "required": false,
+      "minCount": 1
+    },
+    {
+      "name": "背景音乐",
+      "glob": "assets/audio/bgm/**/*.ogg",
+      "required": false
+    }
+  ]
+}

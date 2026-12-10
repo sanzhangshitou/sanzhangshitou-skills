@@ -1,0 +1,15 @@
+{
+  "slug": "tianji-business-search",
+  "name": "天机商查(完全免费)",
+  "version": "1.0.9",
+  "installedAt": 1796208121871,
+  "source": "skillhub",
+  "namespace": "indiv-tiandaox",
+  "canonicalName": "@indiv-tiandaox/tianji-business-search",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\tianji-business-search__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/81015f94-5620-494e-bbd6-ac3268e7ccd3.png"
+}

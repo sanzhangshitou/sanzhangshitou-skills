@@ -1,0 +1,4 @@
+﻿分类,名称,家族同源规则,尺寸档,状态变体,是否需要纯白染色版,留白率,命名
+skill,fire_ball,线宽6px正投影圆角8px留白76%光源左上,"64,128",normal;hl,是,76%,icon_skill_fire_ball_128_hl@v1.png
+item,potion_small,线宽6px正投影圆角8px留白76%光源左上,"64,128",normal;lock,是,76%,icon_item_potion_small_64@v1.png
+currency,coin_gold,线宽6px正投影圆角8px留白76%光源左上,"64,128,256",normal,否,76%,icon_currency_coin_gold_128@v1.png

@@ -1,0 +1,15 @@
+{
+  "slug": "mermaid-diagram",
+  "name": "Mermaid Diagram",
+  "version": "1.0.0",
+  "installedAt": 1794905108594,
+  "source": "skillhub",
+  "namespace": "clawhub_pupujanet-eng",
+  "canonicalName": "@clawhub_pupujanet-eng/mermaid-diagram",
+  "iconSource": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png",
+  "labels": {
+    "requires_api_key": "false"
+  },
+  "iconLocalPath": "C:\\Users\\dswl6\\.workbuddy\\skills\\mermaid-diagram__skillhub\\_icon.png",
+  "iconDownloadedFrom": "https://cloudcache.tencent-cloud.com/qcloud/ui/static/other_external_resource/7f79eb60-b8d8-4d8e-9b79-6ace0de1ff17.png"
+}
