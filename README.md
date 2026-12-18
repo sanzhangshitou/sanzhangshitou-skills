@@ -3,7 +3,7 @@
 个人 Claude Code 技能（Skill）集合仓库，用于**备份**与**跨机器同步** `~/.claude/skills` 下的全部技能。
 
 - 远程仓库：<https://github.com/sanzhangshitou/sanzhangshitou-skills>
-- 共 **58** 个技能，1250 个文件 / 13.8 MB
+- 共 **62** 个技能，1743 个文件 / 30.4 MB
 - 技能统一放在 `skills/<技能名>/` 下
 - 原目录中的 **junction（软链接）已展开为实体文件**，仓库内不保留任何链接，可跨平台、跨机器直接使用
 
@@ -95,6 +95,8 @@ sanzhangshitou-skills/
 | `ponytail-help` | ponytail 级别、技能与命令速查卡 | 1 |
 | `grill-me` | 通过连续追问打磨方案或设计 | 2 |
 | `grill-with-docs` | 连续追问打磨方案，同时产出 ADR 与术语表 | 2 |
+| `tdd` | 测试驱动开发：红-绿-重构循环、好测试的标准、反模式与测试放置规范 | 4 |
+| `improve-codebase-architecture` | 扫描代码库的架构深化机会，生成可视化 HTML 报告，再逐项梳理 | 3 |
 | `template` | 新建技能的空白模板 | 1 |
 
 ### 4. 接口、测试与项目管理
@@ -131,6 +133,8 @@ sanzhangshitou-skills/
 | `godot-game-suite` | Godot 开发：点子 → 策划案 → 节点场景 / GDScript / 性能优化 | 26 |
 | `diagram-builder__skillhub` | 架构图、流程图、时序图、状态机、ER 图（内联 SVG / Mermaid） | 16 |
 | `mermaid-diagram__skillhub` | 面向产品与研发的 Mermaid 图表生成 | 5 |
+| `game-development-pro` | 游戏开发全引擎覆盖：策划、关卡、叙事、技术美术、音频，及 Blender / Godot / Roblox / Unity / Unreal 专项 | 26 |
+| `sculta` | 纯 Rust 无头 3D 建模引擎：声明式建模语言生成水密实体，导出 glb / step / 3mf / stl / obj / svg，附带完整源码与测试 | 460 |
 
 ### 7. 记忆与自我改进
 
@@ -229,7 +233,8 @@ robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /XD "self-improvi
 - **软链接已展开**：仓库内所有技能都是实体文件，克隆后可直接使用；但从本机反向同步时注意 `robocopy /XJ` 与链接的差异（见上）。
 - **敏感信息**：本仓库为公开备份用途，提交前请确认技能内不含凭证与个人隐私数据。
 - **同名多版本**（非重复，内容与实现均不同，按需保留）：`agent-browser` / `agent-browser__skillhub` / `agent-browser__zcwl__skillhub`、`find-skills` / `find-skills__skillhub`、`skill-creator` / `skill-creator__skillhub`、`self-improving__skillhub` / `self-improving-agent__skillhub`。
-- **大体积技能**：`alibabacloud-sls`（~1.7 MB，397 文件）、`cnfinancialscraper__skillhub`（~4 MB，190 文件）、`dev-god__skillhub`（~1.4 MB）为主要体积来源，克隆时留意网络。
+- **大体积技能**：`sculta`（~16.7 MB，460 文件，含 Rust 源码、wasm 与基准资源）、`cnfinancialscraper__skillhub`（~4 MB，190 文件）、`alibabacloud-sls`（~1.7 MB，397 文件）、`dev-god__skillhub`（~1.4 MB）为主要体积来源，克隆时留意网络。
+- **嵌套 `.gitignore`**：`skills/sculta/.gitignore` 来自上游仓库，已核对其规则未命中任何现有文件；在该目录增删文件时注意别被它忽略。
 - **更新频率**：技能会随本机 `~/.claude/skills` 变化，建议定期执行「反向同步」并提交。
 
 ---
