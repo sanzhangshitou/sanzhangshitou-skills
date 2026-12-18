@@ -3,7 +3,7 @@
 个人 Claude Code 技能（Skill）集合仓库，用于**备份**与**跨机器同步** `~/.claude/skills` 下的全部技能。
 
 - 远程仓库：<https://github.com/sanzhangshitou/sanzhangshitou-skills>
-- 共 **62** 个技能，1743 个文件 / 30.4 MB
+- 共 **45** 个技能，1330 个文件 / 24.4 MB
 - 技能统一放在 `skills/<技能名>/` 下
 - 原目录中的 **junction（软链接）已展开为实体文件**，仓库内不保留任何链接，可跨平台、跨机器直接使用
 
@@ -14,6 +14,7 @@
 ```
 sanzhangshitou-skills/
 ├── README.md                # 本文件
+├── CLAUDE.md                # 给 Claude Code 的本仓库工作指引
 ├── LICENSE                  # MIT（仓库自身内容）
 ├── .gitattributes           # 换行符 / 二进制识别
 ├── .editorconfig            # 编辑器格式约定
@@ -39,36 +40,32 @@ sanzhangshitou-skills/
 | `scripts/` | 技能附带的 Python / Shell 等脚本 |
 | `templates/`、`assets/` | 模板与静态资源 |
 | `agents/` | 子代理定义（Claude Code subagent） |
-| `_icon.png`、`_meta.json`、`_skillhub_meta.json` | SkillHub 下载技能自带的元数据与图标 |
+| `.claude-plugin/` | 插件元数据（仅 `web-access` 带有，使其可作为 Claude Code 插件安装） |
+| `_icon.*`、`_skillhub_meta.json`、`workbuddy.json`、`manifest.yaml` | 技能市场 / 客户端自带元数据与图标，不参与加载 |
+
+> 另有少量技能使用不同布局：`mcp-builder` 用单数 `reference/`；`sculta` 是完整 Rust 工程（含 `crates/`、`tests/`、`grammar/` 等）；`pdf` 在主文件旁带 `REFERENCE.md`、`FORMS.md`；`tdd` 带 `tests.md`、`mocking.md`。
 
 ---
 
 ## 二、技能清单
 
-> 说明：带 `__skillhub` 后缀的技能来自 SkillHub 技能市场；`__zcwl__skillhub` 为同一技能的中文精简变体。相同功能可能同时存在多份（官方版与市场版），便于对比与择优。
+> 说明：部分技能来自 SkillHub 等技能市场，目录内保留了其下载元数据与图标；技能名称与 `SKILL.md` 的 `name` 并非总是一致（例如 `template` 的 `name` 为 `template-skill`），以 `SKILL.md` 为准。
 
 ### 1. 浏览器与联网
 
 | 技能 | 说明 | 文件数 |
 | --- | --- | --- |
 | `agent-browser` | 面向 AI Agent 的浏览器自动化 CLI，基于无障碍树快照与 ref 选择器做确定性元素定位 | 1 |
-| `agent-browser__skillhub` | 同上，SkillHub 版（含 `references`、`templates`） | 14 |
-| `agent-browser__zcwl__skillhub` | agent-browser 中文精简版 | 4 |
-| `agent-reach__skillhub` | 14 个平台内容的搜索与读取：Twitter/X、Reddit、YouTube、GitHub、B站、小红书、抖音、微博、公众号、LinkedIn、Instagram、RSS、Exa 等 | 5 |
 | `browser-use` | 通过 CDP 直接控制浏览器：自动化、抓取、测试、截图，支持云端浏览器 | 1 |
-| `browserskill__skillhub` | 腾讯开源的智能浏览器自动化工具 | 17 |
 | `chrome-devtools` | 通过 MCP 使用 Chrome DevTools 调试页面、抓网络请求、分析性能 | 1 |
 | `web-access` | 所有联网操作的统一入口（搜索、抓取、登录后操作、动态渲染页面） | 14 |
-| `multi-search-engine__skillhub` | 16 个搜索引擎（7 国内直连 + 9 国际）跨引擎检索、去重与交叉验证，零依赖脚本 | 7 |
 | `find-skills` | 按需求发现并安装可用技能（官方版） | 1 |
-| `find-skills__skillhub` | 六层联合技能发现（内置 / 本地 / SkillHub / 虾评 / GitHub / ClawHub） | 5 |
 
 ### 2. 办公文档
 
 | 技能 | 说明 | 文件数 |
 | --- | --- | --- |
 | `docx` | Word 文档 / 模板的创建、读取、编辑（含目录、页码、批注、修订、替换） | 61 |
-| `workbuddy-docx` | Word 专业写作与美化：研究报告、论文、公文、合同、方案 | 6 |
 | `pdf` | PDF 读取、拆分合并、旋转、水印、表单、加密、OCR | 12 |
 | `pdfkit-py` | 已有 PDF 的读取 / 提取 / 编辑 / 合并 / 拆分 / 转换 / 签名 | 65 |
 | `pptx` | PPT / POTX 演示文稿的创建、解析、编辑、合并拆分 | 58 |
@@ -79,11 +76,8 @@ sanzhangshitou-skills/
 | 技能 | 说明 | 文件数 |
 | --- | --- | --- |
 | `code-review` | 双轴评审：Standards（是否符合仓库规范）与 Spec（是否符合需求），并行子代理出报告 | 2 |
-| `dev-god__skillhub` | 高阶全栈编程助手：接手陌生代码库、追根因、重构、前后端联调，推进到可验证交付 | 75 |
 | `mcp-builder` | 构建高质量 MCP Server（Python FastMCP / Node TypeScript SDK） | 11 |
 | `skill-creator` | 创建、修改、优化技能，跑 eval 与基准测试 | 18 |
-| `skill-creator__skillhub` | 技能创作指南（SkillHub 版） | 10 |
-| `skill-vetter__skillhub` | 技能安全审查：安装第三方技能前检查红旗、权限范围与可疑模式 | 4 |
 | `reverse-engineer-anything` | 逆向原生 / Electron / 固件 / 浏览器目标，并构建 AgentEnv 环境包 | 9 |
 | `java-heap-analysis` | 离线解析 `.hprof` 堆转储：支配树、直方图差分、静态字段溯源、泄漏根因定位 | 40 |
 | `delivery-no-pseudoblock` | 交付前伪阻断闸门：D1–D12 逐项自检，拦截半途交付与责任转嫁 | 3 |
@@ -121,8 +115,6 @@ sanzhangshitou-skills/
 | `dbcli` | 数据库查询 CLI：一套参数访问 MySQL / PostgreSQL / Redis / SQLite，SQL 默认只读、JSON 输出，含只读查询配方与排障 | 4 |
 | `alibabacloud-find-skills` | 阿里云 Agent Skills 检索：按意图、关键词或类目搜索官方技能市场，查看详情并引导安装 | 9 |
 | `alibabacloud-sls` | 阿里云日志服务 SLS：采集、检索分析、索引、告警、可视化、SDK 集成 | 397 |
-| `cnfinancialscraper__skillhub` | 中国金融机构数据爬取与分析：2334 家机构名单、舆情、A 股公告研报、实时行情、115 个 MCP 工具 | 190 |
-| `tianji-business-search__skillhub` | 天机商查：企业工商、股东、司法风险、融资上市等免费商查 | 6 |
 
 ### 6. 设计与游戏
 
@@ -131,20 +123,8 @@ sanzhangshitou-skills/
 | `frontend-design` | 前端视觉设计方向：排版、色彩与避免模板化默认风格 | 2 |
 | `game-ui-support` | 游戏 UI 设计参考包（Unity / Unreal / Godot / Cocos 通用） | 14 |
 | `godot-game-suite` | Godot 开发：点子 → 策划案 → 节点场景 / GDScript / 性能优化 | 26 |
-| `diagram-builder__skillhub` | 架构图、流程图、时序图、状态机、ER 图（内联 SVG / Mermaid） | 16 |
-| `mermaid-diagram__skillhub` | 面向产品与研发的 Mermaid 图表生成 | 5 |
 | `game-development-pro` | 游戏开发全引擎覆盖：策划、关卡、叙事、技术美术、音频，及 Blender / Godot / Roblox / Unity / Unreal 专项 | 26 |
 | `sculta` | 纯 Rust 无头 3D 建模引擎：声明式建模语言生成水密实体，导出 glb / step / 3mf / stl / obj / svg，附带完整源码与测试 | 460 |
-
-### 7. 记忆与自我改进
-
-| 技能 | 说明 | 文件数 |
-| --- | --- | --- |
-| `agent-memory__skillhub` | Agent 持久记忆：记住事实、从经验学习、跨会话追踪实体 | 13 |
-| `self-improving__skillhub` | 自我反思 + 自我批评 + 自学习 + 自组织记忆 | 17 |
-| `self-improving-agent__skillhub` | 捕获错误与用户纠正，持续改进 | 19 |
-
-> `self-improving-100__skillhub` 与 `self-improving__skillhub` 的核心文件逐字节相同（仅图标与发布元数据不同），属于同一技能的重复发布。仓库保留版本更高的 `self-improving__skillhub`，`self-improving-100__skillhub` 在每次同步时都会被排除。
 
 ---
 
@@ -195,9 +175,11 @@ done
 ```powershell
 robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /NFL /NDL /NJH /NJN
 
-# 已知存在重复技能时，用 /XD 排除（例如 self-improving-100__skillhub）
-robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /XD "self-improving-100__skillhub" /NFL /NDL /NJH /NJN
+# 如需排除本机特有 / 重复的技能目录，追加 /XD（可多个）
+robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /XD "某个技能目录名" /NFL /NDL /NJH /NJN
 ```
+
+> 同步后目录数或技能清单发生变化时，记得同步更新本文件的统计、技能表与 `CLAUDE.md`。
 
 > `robocopy /XJ` 会跳过源目录中的 junction。若某些技能在 `~/.claude/skills` 下是软链接，需要先展开为实体文件，再提交到仓库，否则仓库里只会得到一个失效链接。
 
@@ -232,9 +214,9 @@ robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /XD "self-improvi
 
 - **软链接已展开**：仓库内所有技能都是实体文件，克隆后可直接使用；但从本机反向同步时注意 `robocopy /XJ` 与链接的差异（见上）。
 - **敏感信息**：本仓库为公开备份用途，提交前请确认技能内不含凭证与个人隐私数据。
-- **同名多版本**（非重复，内容与实现均不同，按需保留）：`agent-browser` / `agent-browser__skillhub` / `agent-browser__zcwl__skillhub`、`find-skills` / `find-skills__skillhub`、`skill-creator` / `skill-creator__skillhub`、`self-improving__skillhub` / `self-improving-agent__skillhub`。
-- **大体积技能**：`sculta`（~16.7 MB，460 文件，含 Rust 源码、wasm 与基准资源）、`cnfinancialscraper__skillhub`（~4 MB，190 文件）、`alibabacloud-sls`（~1.7 MB，397 文件）、`dev-god__skillhub`（~1.4 MB）为主要体积来源，克隆时留意网络。
+- **大体积技能**：`sculta`（~16.3 MB，460 文件，含 Rust 源码、wasm、示例与基准资源）、`alibabacloud-sls`（~1.7 MB，397 文件）、`docx` / `pptx` / `xlsx`（各约 1.1 MB），以及 `pdfkit-py`（~0.5 MB）、`delivery-no-pseudoblock`（~0.4 MB）为主要体积来源，克隆时留意网络。
 - **嵌套 `.gitignore`**：`skills/sculta/.gitignore` 来自上游仓库，已核对其规则未命中任何现有文件；在该目录增删文件时注意别被它忽略。
+- **许可证**：`sculta` 为 GPL-3.0，`game-development-pro` 为 MIT，其余第三方技能许可证见各自目录（详见下方许可证章节）。
 - **更新频率**：技能会随本机 `~/.claude/skills` 变化，建议定期执行「反向同步」并提交。
 
 ---
@@ -243,14 +225,14 @@ robocopy "$env:USERPROFILE\.claude\skills" ".\skills" /MIR /XJ /XD "self-improvi
 
 | 文件 | 作用 |
 | --- | --- |
-| `.gitattributes` | 文本统一按 LF 存储，`.sh` / `.py` 强制 LF（避免 Linux 下 `bad interpreter`），`.bat` / `.ps1` 保持 CRLF；图片、PDF、Office、`.class`、`.hprof` 标记为二进制 |
+| `.gitattributes` | 文本统一按 LF 存储，`.sh` / `.py` 等脚本强制 LF（避免 Linux 下 `bad interpreter`），`.bat` / `.cmd` / `.ps1` 保持 CRLF；图片、PDF、Office、`.class`、`.hprof` 标记为二进制 |
 | `.editorconfig` | UTF-8、LF、行尾空格清理、文件末尾换行；Markdown 关闭行尾空格清理（两个空格是硬换行）；Python 4 空格缩进 |
 | `.gitignore` | 忽略操作系统与编辑器产物、Python/Node 缓存、日志、`.env` 与密钥证书、`.hprof` 等大文件 |
 
 ### 换行符现状
 
-- **已入库内容**：`git ls-files --eol` 中 `i/crlf` 为 0，1242 个文件全部以 LF 存储。
-- **工作区**：仍有 496 个文件是 CRLF（含 `alibabacloud-sls/scripts/loongcollector/*.sh`）。`.gitattributes` 只决定入库与检出时的转换，不会回头改写入库前就已存在的工作区文件；重新检出（`git checkout .`）后才会变为 LF。
+- **已入库内容**：`git ls-files --eol` 中 `i/crlf` 为 0，1336 个已跟踪文件中 1281 个文本以 LF 存储，另 43 个为二进制（图片、模型、`.class` 等），6 个为空文件。
+- **工作区**：仍有 442 个文件是 CRLF、3 个为混合换行（含 `alibabacloud-sls/scripts/loongcollector/*.sh`）。`.gitattributes` 只决定入库与检出时的转换，不会回头改写入库前就已存在的工作区文件；重新检出（`git checkout .`）后才会变为 LF。**不要**为消除这些 CRLF 而提交无关改动。
 
 因此**不需要手动改写历史文件**，但工作区里的 CRLF `.sh` 在本机 WSL / Linux 下执行仍会报错，可用以下命令一次性规整：
 
@@ -274,7 +256,9 @@ Get-ChildItem .\skills -Recurse -Filter *.sh | ForEach-Object {
 
 | 技能 | 许可证 |
 | --- | --- |
-| `docx`、`pdf`、`pptx`、`xlsx`、`frontend-design`、`mcp-builder`、`skill-creator`、`skill-creator__skillhub` | Apache License 2.0（见各自目录下的 `LICENSE.txt`） |
+| `docx`、`pdf`、`pptx`、`xlsx`、`frontend-design`、`mcp-builder`、`skill-creator` | Apache License 2.0（见各自目录下的 `LICENSE.txt`） |
+| `sculta` | GNU General Public License v3.0（见 `skills/sculta/LICENSE`） |
+| `game-development-pro` | MIT License（见 `skills/game-development-pro/LICENSE`） |
 | 其余来自 SkillHub / GitHub 的技能 | 以各技能目录内的元数据与许可证声明为准 |
 
 如需商用或再分发，请先核对对应目录内的许可证条款。

@@ -30,7 +30,7 @@ cp -R ./skills/. ~/.claude/skills/
 ### 校验技能
 
 ```powershell
-python -X utf8 skills\skill-creator__skillhub\scripts\quick_validate.py skills\<name>
+python -X utf8 skills\skill-creator\scripts\quick_validate.py skills\<name>
 ```
 
 需要 `pyyaml`。`-X utf8` 不能省：脚本用 `read_text()` 且未指定编码，Windows 下默认 GBK，遇到中文会直接 `UnicodeDecodeError`，根本到不了校验逻辑。
@@ -39,16 +39,17 @@ python -X utf8 skills\skill-creator__skillhub\scripts\quick_validate.py skills\<
 
 ### 测试
 
-仅 `cnfinancialscraper__skillhub` 带测试，在**该技能目录内**执行：
+仓库层面没有测试套件。个别技能自带测试与 eval 脚本，都不是维护本仓库所必需的：
+
+- `sculta`：完整 Rust 工程，带 `package.json` 与 `tests/`（`npm test`、`npm run test:tear`、`cargo test`），属于上游技能自身，不是本仓库的 CI 内容。
+- `skill-creator`：`scripts/` 下的 `run_eval.py` 等用于评测技能，按需手动运行。
+- `skill-creator` 的 `agents/` 是 Claude subagent 定义，其余带 `agents/` 的技能目录内只有 `openai.yaml`。
+
+### 换行符核查
 
 ```powershell
-cd skills\cnfinancialscraper__skillhub
-python runtests.py                              # 全部
-python runtests.py tests\test_infra_suite.py    # 单文件
-python runtests.py -k backtest                  # 关键字过滤
+git ls-files --eol
 ```
-
-必须用 `runtests.py` 而不是直接 `pytest`：它在 Python 启动前设 `PYTHONDONTWRITEBYTECODE=1`，阻止 `conftest.py` 被 import 时生成 `__pycache__`（`pytest.ini` 单独设置来不及）。
 
 ### 换行符核查
 
@@ -64,19 +65,18 @@ git ls-files --eol
 
 | 路径 | 作用 |
 | --- | --- |
-| `references/` | 细分参考文档，由主文件按场景指引加载（渐进式披露，大技能必备） |
+| `references/` | 细分参考文档，由主文件按场景指引加载（渐进式披露，大技能必备）；`mcp-builder` 用单数 `reference/` |
 | `scripts/` | 随技能执行的可执行脚本 |
 | `templates/` `assets/` | 模板与静态资源 |
 | `agents/` | `skill-creator` 是 Claude subagent 定义（`.md`）；其余目录下的 `openai.yaml` 是 OpenAI Codex 兼容元数据，不是 Claude 配置 |
 | `.claude-plugin/` | 仅 `web-access` 有，使其可作 Claude Code 插件安装 |
-| `_meta.json` `_skillhub_meta.json` `_icon.*` | SkillHub 下载副产物，随技能发布，不参与加载 |
+| `_skillhub_meta.json` `_icon.*` `workbuddy.json` `manifest.yaml` | 技能市场 / 客户端下载副产物，随技能发布，不参与加载 |
 
 ### 命名与来源
 
-- 目录名 `__skillhub` 后缀 = 来自 SkillHub 市场；`__zcwl__skillhub` = 同技能的中文精简变体。
-- **目录名与 frontmatter `name` 经常不一致**（如 `cnfinancialscraper__skillhub` 的 name 是 `cn-financial-scraper`），这是下载时的原始命名，`quick_validate.py` 也不校验两者相等。改动前先看 `SKILL.md`，不要凭目录名推断触发名。
-- 同名多版本是**故意保留**的（`agent-browser` / `agent-browser__skillhub` / `agent-browser__zcwl__skillhub`、`find-skills` ×2、`skill-creator` ×2、`self-improving__skillhub` / `self-improving-agent__skillhub`），内容与文件结构均不同，不要当重复删掉。
-- 唯一的真重复是 `self-improving-100__skillhub`，它与 `self-improving__skillhub` 逐字节相同，本机源目录里仍有，同步时需用 `/XD` 排除，不要提交。
+- 目录名 `__skillhub` 后缀 = 来自 SkillHub 市场；`__zcwl__skillhub` = 同技能的中文精简变体。当前仓库 45 个技能目录中已无此类后缀（反向同步时如本机仍有，用 `/XD` 排除或按需提交）。
+- **目录名与 frontmatter `name` 不一定一致**（如 `template` 的 name 是 `template-skill`），`quick_validate.py` 也不校验两者相等。改动前先看 `SKILL.md`，不要凭目录名推断触发名。
+- 当前仓库没有同名多版本技能；如后续同步引入同名变体，先确认内容是否真的不同，不要当重复删掉。
 
 ### frontmatter 并非统一格式
 
@@ -86,7 +86,7 @@ git ls-files --eol
 2. 带展示元数据：`display_name` / `display_name_en` / `description_zh` / `description_en` / `version` / `author` / `visibility`
 3. 带市场元数据：`slug` / `summary` / `tags` / `tools` / `license`
 
-例外：`agent-memory__skillhub/SKILL.md` **没有 YAML frontmatter**，正文从 `# AgentMemory Skill` 开始，`quick_validate.py` 对它必然失败——它不是缺陷，不要顺手「修复」。
+当前所有 `SKILL.md` 都有 YAML frontmatter，但 `alibabacloud-find-skills`、`game-ui-support`、`godot-game-suite`、`ponytail*` 的 `description` 使用 YAML 折叠块（`>` 开头），简单正则提取会漏掉，需读取完整 frontmatter。
 
 `description` 决定技能是否被触发，改它等于改触发行为：要写具体场景与关键词，不要写成抽象概括。
 
@@ -94,14 +94,14 @@ git ls-files --eol
 
 - 全部文本为 UTF-8 无 BOM。
 - `.gitattributes` 用 `* text=auto eol=lf`，`.sh`/`.py` 强制 LF；`.bat`/`.cmd`/`.ps1` 保持 CRLF。
-- 当前状态：索引（`i/`）全为 LF，但工作区仍有约 496 个 CRLF 文件，包括 `alibabacloud-sls/scripts/loongcollector/*.sh`。属性只影响入库与检出，不会自动改写已有工作区文件；**不要**为了消除这些 CRLF 而提交无关改动。
+- 当前状态：索引（`i/`）中 1281 个文本均为 LF、43 个为二进制、6 个为空文件；工作区仍有 442 个 CRLF 文件和 3 个混合换行文件（`pdfkit-py` / `tapd-openapi` / `web-access` 的 `SKILL.md`），包括 `alibabacloud-sls/scripts/loongcollector/*.sh`。属性只影响入库与检出，不会自动改写已有工作区文件；**不要**为了消除这些 CRLF 而提交无关改动。
 - 这些 CRLF 的 `.sh` 在本机 WSL/Linux 下会 `bad interpreter`；只有当你修改它们时才顺手转 LF。
-- `.gitignore` **刻意不忽略** `*.class`（`java-heap-analysis` 的 `MakeDump.class` 是测试夹具）和 `memory.md`（`self-improving` 的模板文件）。
+- `.gitignore` **刻意不忽略** `*.class`（`java-heap-analysis` 的 `MakeDump.class` 是测试夹具）和 `memory.md`（历史上自改进类技能的模板文件，现仓库已无此类技能）。
 
 ### 许可证边界
 
-仓库自身内容（README、配置、自整理技能）为 MIT。`docx`、`pdf`、`pptx`、`xlsx`、`frontend-design`、`mcp-builder`、`skill-creator`、`skill-creator__skillhub` 自带 **Apache-2.0**，不因收录而改证。新增第三方技能时保留其原 `LICENSE` 文件，并更新 README 的许可证表。
+仓库自身内容（README、配置、自整理技能）为 MIT。`docx`、`pdf`、`pptx`、`xlsx`、`frontend-design`、`mcp-builder`、`skill-creator` 自带 **Apache-2.0**；`sculta` 为 **GPL-3.0**；`game-development-pro` 为 **MIT**。不因收录而改证。新增第三方技能时保留其原 `LICENSE` 文件，并更新 README 的许可证表。
 
 ### 增删技能的连带改动
 
-`README.md` 是仓库索引，与目录内容强绑定。新增、删除、重命名技能后同步更新：技能清单表（含文件数）、总数与体积、同名多版本说明。README 分类共 7 类，新增技能归入对应类别而不是另起一节。
+`README.md` 是仓库索引，与目录内容强绑定。新增、删除、重命名技能后同步更新：技能清单表（含文件数）、总数与体积、大体积技能说明、许可证表。当前共 45 个技能 / 1330 个文件 / 24.4 MB。README 分类共 6 类，新增技能归入对应类别而不是另起一节。
